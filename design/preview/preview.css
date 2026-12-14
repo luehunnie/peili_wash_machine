@@ -227,7 +227,7 @@ dialog p { text-wrap: pretty; }
   border-radius: 18px;
   color: white;
   --focus: white;
-  background: url("./washer.svg") center / 100% 100% no-repeat, var(--sky);
+  background: url("../../src/washer.svg") center / 100% 100% no-repeat, var(--sky);
   box-shadow: 0 7px 16px -7px #136ce948;
 }
 .a .picker { font-size: clamp(18px, 5cqi, 22px); }

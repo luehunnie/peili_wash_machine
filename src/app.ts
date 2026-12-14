@@ -1,156 +1,87 @@
-/* =====================================================================
- * 控制层：状态 + 轮询 + 交互
- *  - 30s 定时轮询；页面不可见时暂停（visibilitychange），回到前台立即补一轮
- *  - 只轮询当前展示的楼栋（「全部」= 本校 9 楼，仍限定校区范围内）
- *  - Promise.allSettled 合并：失败的楼保留旧数据，不整页崩
- * ===================================================================== */
-
 import { fetchBuildingMachines, fetchCampusBuildings } from "./campus";
 import { POLL_INTERVAL_MS } from "./config";
 import { createDrawer } from "./drawer";
-import type { Building, Machine } from "./types";
-import type { CategorySelection, Selection, ShellRefs, ViewHandlers, ViewState } from "./view";
-import {
-  renderChips,
-  renderDetails,
-  renderFresh,
-  renderOverview,
-  renderShell,
-  syncChips,
-} from "./view";
+import { createView, type ViewState } from "./view";
+
+const positionKey = "peili-positionId";
 
 export function initApp(root: HTMLElement): void {
-  const state: ViewState = {
-    buildings: [],
-    selectedBuilding: "all",
-    selectedCategory: "all",
-    search: "",
-    lastUpdate: null,
-    cycleError: null,
-    initialError: null,
-    loading: false,
-    openFolders: new Set<number>(),
-  };
-
-  // T4：单机详情抽屉（挂 body 的纯叠加层；轮询重渲染不触碰它）
+  const state: ViewState = { buildings: [], loading: true, lastUpdate: null };
   const drawer = createDrawer();
+  const view = createView(root, state, {
+    onSelect(building) {
+      if (building) localStorage.setItem(positionKey, String(building.positionId));
+      show(building);
+      window.scrollTo(0, 0);
+    },
+    onRefresh() {
+      if (state.buildings.length) void refresh();
+      else void load();
+    },
+    onOpen: drawer.open,
+  });
 
-  const handlers: ViewHandlers = {
-    onBuildingChip: (id: Selection) => {
-      state.selectedBuilding = id;
-      syncChips(refs, state);
-      renderOverview(refs, state, handlers);
-      renderDetails(refs, state, handlers);
-      void pollCycle(); // 换楼立即拉一次当前楼
-    },
-    onCategoryChip: (code: CategorySelection) => {
-      state.selectedCategory = code;
-      syncChips(refs, state);
-      renderOverview(refs, state, handlers);
-      renderDetails(refs, state, handlers);
-    },
-    onSearchSubmit: (query: string) => {
-      state.search = query;
-      renderDetails(refs, state, handlers);
-      if (query) refs.listBox.scrollIntoView({ behavior: "smooth", block: "start" });
-    },
-    onManualRefresh: () => {
-      if (state.initialError) void load();
-      else void pollCycle();
-    },
-    onToggleFolder: (positionId: number, open: boolean) => {
-      if (open) state.openFolders.add(positionId);
-      else state.openFolders.delete(positionId);
-    },
-    onRetryBuilding: (positionId: number) => void refreshBuildings([positionId]),
-    onOpenMachine: (m: Machine) => drawer.open(m),
-  };
-
-  const refs: ShellRefs = renderShell(root, handlers);
-
-  function renderAll(): void {
-    renderOverview(refs, state, handlers);
-    renderDetails(refs, state, handlers);
-    renderFresh(refs, state);
-    syncChips(refs, state);
-  }
-
-  /** 首次加载：网点列表 → chips → 首轮机器数据 */
-  async function load(): Promise<void> {
+  async function load() {
     state.loading = true;
-    state.initialError = null;
-    state.cycleError = null;
-    renderOverview(refs, state, handlers);
-    renderDetails(refs, state, handlers);
-    renderFresh(refs, state);
+    state.initialError = undefined;
+    view.render();
     try {
       state.buildings = await fetchCampusBuildings();
-      renderChips(refs, state, handlers);
-      await pollCycle();
-    } catch (err) {
-      state.initialError = err;
-      renderAll();
-    } finally {
+    } catch (error) {
+      state.initialError = error;
       state.loading = false;
-      renderFresh(refs, state);
+      view.render();
+      return;
     }
+
+    const saved = localStorage.getItem(positionKey);
+    const building = state.buildings.find((b) => String(b.positionId) === saved);
+    if (saved !== null && !building) localStorage.removeItem(positionKey);
+    if (!state.buildings.length) {
+      state.loading = false;
+      view.render();
+      return;
+    }
+    show(building);
   }
 
-  /** 一轮轮询：并发拉当前可见楼栋，allSettled 合并（失败楼保留旧数据） */
-  async function pollCycle(): Promise<void> {
-    if (state.initialError || state.buildings.length === 0) return;
-    const targets =
-      state.selectedBuilding === "all"
-        ? state.buildings
-        : state.buildings.filter((b) => b.positionId === state.selectedBuilding);
-    await refreshBuildings(targets.map((b) => b.positionId));
+  function show(building: ViewState["selected"]) {
+    state.selected = building;
+    void refresh();
+    view.render();
   }
 
-  async function refreshBuildings(positionIds: number[]): Promise<void> {
-    const targets = state.buildings.filter((b) => positionIds.includes(b.positionId));
-    if (targets.length === 0) return;
+  let cycle = 0;
+  async function refresh() {
+    const current = ++cycle;
+    const targets = state.selected ? [state.selected] : state.buildings;
+    state.loading = true;
+    view.startRefresh();
+    const results = await Promise.allSettled(targets.map(fetchBuildingMachines));
+    // 换楼后，先前范围的响应不能覆盖当前楼的状态和更新时间。
+    if (current !== cycle) return;
 
-    const results = await Promise.allSettled(
-      targets.map((b: Building) => fetchBuildingMachines(b)),
-    );
-
-    let anyOk = false;
-    let anyFail = false;
-    let firstError: unknown = null;
-    for (const [i, r] of results.entries()) {
-      const b = targets[i];
-      if (!b) continue;
-      if (r.status === "fulfilled") {
-        b.machines = r.value; // 失败楼不触碰：保留上一轮数据
-        anyOk = true;
+    for (const [index, building] of targets.entries()) {
+      const result = results[index];
+      if (result?.status === "fulfilled") {
+        building.machines = result.value;
+        building.error = undefined;
       } else {
-        anyFail = true;
-        if (firstError === null) firstError = r.reason;
+        building.error = result?.reason;
       }
     }
-    if (anyOk) state.lastUpdate = new Date();
-    state.cycleError = anyFail ? (firstError ?? new Error("部分楼栋刷新失败")) : null;
-
-    renderOverview(refs, state, handlers);
-    renderDetails(refs, state, handlers);
-    renderFresh(refs, state);
+    if (results.some((result) => result.status === "fulfilled")) state.lastUpdate = new Date();
+    state.loading = false;
+    view.render();
   }
 
-  /** 30s 定时轮询；不可见暂停 */
-  window.setInterval(() => {
-    if (state.loading || state.initialError) return;
-    if (document.hidden) return; // 省流量红线：后台标签页不请求
-    void pollCycle();
-  }, POLL_INTERVAL_MS);
+  function poll() {
+    if (!document.hidden && !state.loading && state.buildings.length) void refresh();
+  }
 
-  // 回到前台：若距上次更新超过一个周期，立即补一轮
+  window.setInterval(poll, POLL_INTERVAL_MS);
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState !== "visible") return;
-    if (state.loading || state.initialError || state.buildings.length === 0) return;
-    const age = state.lastUpdate
-      ? Date.now() - state.lastUpdate.getTime()
-      : Number.POSITIVE_INFINITY;
-    if (age >= POLL_INTERVAL_MS) void pollCycle();
+    if (!state.lastUpdate || Date.now() - state.lastUpdate.getTime() >= POLL_INTERVAL_MS) poll();
   });
 
   void load();

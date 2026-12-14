@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 144" preserveAspectRatio="xMaxYMid slice">
+  <title>蓝白洗衣机与叠放的毛巾</title>
+  <defs>
+    <linearGradient id="wash" x2=".5" y2="1">
+      <stop stop-color="#fff" />
+      <stop offset=".52" stop-color="#f5fbff" />
+      <stop offset=".92" stop-color="#cae9ff" />
+      <stop offset="1" stop-color="#9bcfff" />
+    </linearGradient>
+    <linearGradient id="side" x2="1" y2=".15">
+      <stop stop-color="#88bcf2" />
+      <stop offset=".32" stop-color="#5f9ee3" />
+      <stop offset="1" stop-color="#aadaff" />
+    </linearGradient>
+    <linearGradient id="rim" x2=".35" y2="1">
+      <stop stop-color="#a5cbff" />
+      <stop offset=".46" stop-color="#eafaff" />
+      <stop offset="1" stop-color="#fff" />
+    </linearGradient>
+    <linearGradient id="steel" x2=".6" y2="1">
+      <stop stop-color="white" />
+      <stop offset=".45" stop-color="#e2f4ff" />
+      <stop offset=".8" stop-color="#83b1e6" />
+      <stop offset="1" stop-color="#5083c2" />
+    </linearGradient>
+    <radialGradient id="glass" cx=".3" cy=".8" r=".92">
+      <stop stop-color="#6ffaff" />
+      <stop offset=".57" stop-color="#208af3" />
+      <stop offset=".87" stop-color="#1256c2" />
+      <stop offset="1" stop-color="#133d99" />
+    </radialGradient>
+    <radialGradient id="bubble" cx=".4" cy=".35" r=".7">
+      <stop stop-color="#c9f8ff" stop-opacity=".03" />
+      <stop offset=".72" stop-color="#d2f7ff" stop-opacity=".35" />
+      <stop offset="1" stop-color="white" stop-opacity=".92" />
+    </radialGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#1748b6" stop-opacity=".8" />
+      <stop offset="1" stop-color="#005edc" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="towel" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity=".66" />
+      <stop offset=".48" stop-color="white" stop-opacity="0" />
+      <stop offset="1" stop-color="#054ea9" stop-opacity=".28" />
+    </linearGradient>
+    <clipPath id="door"><circle cx="44" cy="59" r="23.5" /></clipPath>
+    <g id="foam">
+      <circle r="10" fill="url(#bubble)" stroke="#e2fcff" stroke-opacity=".8" stroke-width=".7" />
+      <path d="M-6-3q1-3 5-4" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" />
+      <circle cx="5" cy="5" r="1" fill="white" />
+    </g>
+    <path id="spark" d="M0-7Q1-1 6 0 1 1 0 7-1 1-6 0-1-1 0-7Z" fill="white" />
+    <g id="fold">
+      <rect width="54" height="12" rx="6" fill="currentColor" />
+      <rect width="54" height="12" rx="6" fill="url(#towel)" />
+      <path d="M48 2c6 0 6 8 0 8h-5c-6 0-6-5-1-5h6" stroke="#335d91" opacity=".36" fill="none" />
+      <path d="M5 2h31M6 9.5h30" stroke="white" stroke-opacity=".55" stroke-linecap="round" />
+      <path
+        d="M10 .7q-4 4.8 0 10.5m3-10.5q-4 4.8 0 10.5"
+        stroke="white"
+        stroke-opacity=".9"
+        fill="none"
+      />
+    </g>
+  </defs>
+
+  <path d="M114 144C231 115 195 29 278 53Q334 82 360 22v122" fill="#8aeaff" opacity=".25" />
+  <path d="M75 144C205 120 182 64 268 79Q346 89 360 53v91" fill="#baf6ff" opacity=".25" />
+  <path
+    d="M77 144C188 132 202 75 271 83Q338 91 366 61"
+    stroke="white"
+    stroke-opacity=".52"
+    fill="none"
+  />
+  <path d="M0 130Q54 148 122 135T247 91Q325 115 360 80v64H0" fill="#a6f6ff" opacity=".32" />
+  <path d="M0 136Q71 151 128 135T245 103Q342 122 360 91v53H0" fill="#82e7ff" opacity=".7" />
+  <path d="M106 144c76-11 80-44 155-29q67 13 99-14v43" fill="#d8ffff" opacity=".55" />
+  <ellipse cx="267" cy="127" rx="87" ry="11" fill="url(#shadow)" />
+
+  <path d="M213 24 230 15q3-2 9-1l69 3q8 0 8 8v86q0 5-5 8l-20 9-8-97Z" fill="url(#side)" />
+  <path d="M211 25q0-2 5-4l14-6q4-2 9-1l69 3q5 0 7 4l-21 9Z" fill="#dcf4ff" />
+  <path d="m219 21 16-6 70 3-13 7" fill="white" />
+  <path
+    d="M294 50 315 42m-14 14v55m5-57v55m5-57v55"
+    stroke="#396fbc"
+    stroke-width="2.2"
+    stroke-opacity=".28"
+    stroke-linecap="round"
+  />
+  <path
+    d="m296 49 19-8m-13 16v53m5-55v53m5-55v52"
+    stroke="#d3f4ff"
+    stroke-opacity=".63"
+    fill="none"
+  />
+  <g transform="matrix(1 .055 0 1 209 21)">
+    <rect width="88" height="103" rx="8" fill="url(#wash)" />
+    <path d="M2 19V8q0-6 6-6h72q6 0 6 6v11Z" fill="white" />
+    <path d="M.5 23h87M4 96h80" stroke="#97bbec" stroke-width="1.2" />
+    <rect x="6" y="6" width="20" height="11" rx="2" fill="#eaf6ff" stroke="#bbd8f7" />
+    <rect x="9" y="9" width="14" height="2.5" rx="1" fill="#7fafe5" />
+    <circle cx="43" cy="12" r="8" fill="#bbd8f7" />
+    <circle cx="43" cy="11.4" r="7" fill="url(#steel)" />
+    <circle cx="42.5" cy="10.8" r="5.3" fill="#fafdff" />
+    <path d="M43 6v3" stroke="#2982fe" stroke-width="1.6" stroke-linecap="round" />
+    <rect x="58" y="6" width="23" height="11" rx="2.2" fill="#1b4487" />
+    <path d="M62 10h8m-8 3h5m7-2h3" stroke="#64eaff" stroke-linecap="round" stroke-width="1.7" />
+    <circle cx="44" cy="61" r="32" fill="#3875c2" opacity=".24" />
+    <circle cx="44" cy="59" r="32" fill="url(#rim)" stroke="white" stroke-width="1.4" />
+    <circle cx="44" cy="59" r="28" fill="url(#steel)" />
+    <circle cx="44" cy="59" r="25.8" fill="#1e51a4" />
+    <circle cx="44" cy="59" r="23.5" fill="url(#glass)" />
+    <g clip-path="url(#door)">
+      <path d="M18 49q11 2 19 10t32-5v35H18Z" fill="#25d9ff" />
+      <path d="M17 61q14-11 29 0t24-3v28H17Z" fill="#a8fbff" />
+      <path d="M18 58q7-3 24 7t28-4v26H18Z" fill="#2ebfff" />
+      <path d="M23 65q22 18 43-4-14 37-43 4" fill="#227cf0" />
+      <path d="M20 55q7-20 25-18L22 73Z" fill="white" opacity=".23" />
+      <g fill="#dbffff">
+        <circle cx="52" cy="53" r="2.3" />
+        <circle cx="57" cy="48" r="1.6" />
+        <circle cx="36" cy="69" r="2" />
+        <circle cx="42" cy="72" r="1.3" />
+      </g>
+    </g>
+    <path
+      d="M27 52q4-9 14-11"
+      stroke="white"
+      stroke-width="3"
+      stroke-linecap="round"
+      fill="none"
+      opacity=".85"
+    />
+    <path
+      d="M55 77q8-5 9-13"
+      stroke="#95efff"
+      stroke-width="2"
+      stroke-linecap="round"
+      fill="none"
+    />
+    <rect x="71" y="86" width="10" height="6" rx="2" fill="#accef4" />
+  </g>
+
+  <ellipse cx="311" cy="132" rx="44" ry="6" fill="url(#shadow)" />
+  <use href="#fold" transform="translate(280 120) scale(1.15 1)" color="#56a6fa" />
+  <use href="#fold" transform="translate(284 109) scale(1.08 1)" color="#e9fcff" />
+  <use href="#fold" transform="translate(282 98) rotate(-1)" color="#ffbd57" />
+  <use href="#foam" transform="translate(181 48) scale(1.23)" />
+  <use href="#foam" transform="translate(194 28) scale(.48)" />
+  <use href="#foam" transform="translate(341 66) scale(.93)" />
+  <use href="#foam" transform="translate(329 80) scale(.44)" />
+  <use href="#foam" transform="translate(192 115) scale(1.12)" />
+  <use href="#foam" transform="translate(206 123) scale(.64)" />
+  <use href="#foam" transform="translate(168 94) scale(.5)" />
+  <use href="#spark" transform="translate(194 78)" />
+  <use href="#spark" transform="translate(332 29) scale(1.25)" />
+  <use href="#spark" transform="translate(342 39) scale(.56)" />
+  <use href="#spark" transform="translate(154 64) scale(.6)" />
+</svg>

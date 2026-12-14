@@ -1,4 +1,4 @@
-import { icon, logo } from "./icons";
+import { icon, logo } from "../../src/icons";
 import { buildings, machines, types, type Kind, type Machine } from "./samples";
 
 const views = { a: "楼层视图", b: "楼栋看板", c: "空闲优先" };
