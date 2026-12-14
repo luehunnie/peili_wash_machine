@@ -1,0 +1,206 @@
+.floors {
+  --floor-card: #fff;
+  --floor-edge: #dbe8fa;
+  --floor-muted: #526987;
+  --floor-blue: #1266ee;
+  --floor-idle: #00785e;
+  --floor-busy: #af4f00;
+  --floor-repair: #5e687a;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 24px;
+  max-width: 1120px;
+  margin-inline: auto;
+  color: #112846;
+  background: #f0f6ff;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+html[data-theme="dark"] .floors {
+  --floor-card: #112846;
+  --floor-edge: #234266;
+  --floor-muted: #a0b7d8;
+  --floor-blue: #82baff;
+  --floor-idle: #5cebc7;
+  --floor-busy: #ffb264;
+  --floor-repair: #b0bfd2;
+  color: #f2f7ff;
+  background: #09172c;
+}
+
+.floors .floor-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 2px 8px;
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.floors .floor-heading::before {
+  content: "";
+  flex: 0 0 4px;
+  height: 15px;
+  border-radius: 2px;
+  background: var(--floor-blue);
+}
+
+.floors .floor-heading small {
+  flex: none;
+  margin-left: auto;
+  color: var(--floor-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.floors .floor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.floors .floor-machine {
+  --status: var(--floor-idle);
+  display: grid;
+  grid-template-columns: auto minmax(0, auto);
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 12px 4px;
+  border: 1px solid var(--floor-edge);
+  border-radius: 14px;
+  box-shadow: 0 2px 6px #18447707;
+  background: var(--floor-card);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.floors .is-busy {
+  --status: var(--floor-busy);
+}
+
+.floors .is-repair {
+  --status: var(--floor-repair);
+}
+
+.floors .floor-machine:is(.is-busy, .is-repair) {
+  background: color-mix(in srgb, var(--floor-card) 95%, var(--status));
+  border-color: color-mix(in srgb, var(--floor-card) 78%, var(--status));
+}
+
+.floors .floor-machine svg {
+  width: 27px;
+  height: 27px;
+  color: var(--status);
+}
+
+.floors .floor-machine strong {
+  grid-column: 1 / -1;
+  color: var(--status);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.floors .floor-machine:focus-visible {
+  outline: 3px solid var(--floor-blue);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .floors .floor-machine:hover {
+    border-color: var(--status);
+  }
+}
+
+.floors .floor-machine:active {
+  background: color-mix(in srgb, var(--floor-card) 87%, var(--status));
+}
+
+@media (width < 768px) {
+  .floors .floor-dense .floor-grid {
+    grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  }
+
+  .floors .floor-dense .floor-machine {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    justify-items: center;
+    gap: 2px;
+    padding: 4px 2px;
+    border-radius: 11px;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .floors .floor-dense svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .floors .floor-dense strong {
+    font-size: 13px;
+  }
+}
+
+@media (width >= 768px) {
+  .floors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .floors .floor-grid {
+    gap: 12px;
+  }
+
+  .floors .floor-dense {
+    grid-column: 1 / -1;
+  }
+
+  .floors .floor-dense .floor-grid {
+    grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .floors .floor-machine {
+    transition:
+      background-color 120ms,
+      border-color 120ms;
+  }
+
+  .floors .is-busy .floor-drum {
+    transform-origin: 16px 19px;
+    animation: floor-spin 2.8s linear infinite;
+  }
+
+  .floors .floor-wrench {
+    transform-origin: 12px 23px;
+    animation: floor-swing 1.1s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes floor-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes floor-swing {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(10deg);
+  }
+}
