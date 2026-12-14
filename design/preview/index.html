@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>培黎洗衣速查 · 界面预览</title>
+    <link rel="stylesheet" href="./preview.css" />
+    <script type="module" src="./preview.ts"></script>
+  </head>
+  <body>
+    <header class="board-heading">
+      <h1>培黎洗衣速查<span>界面预览</span></h1>
+      <p>三版可独立操作 · 共用固定示例数据</p>
+    </header>
+    <main></main>
+    <nav aria-label="切换预览方案">
+      <span>示例数据</span>
+      <button data-view="a">A 楼层</button>
+      <button data-view="b">B 楼栋</button>
+      <button data-view="c">C 空闲</button>
+    </nav>
+    <dialog aria-labelledby="machine-name">
+      <form method="dialog">
+        <span>机器详情 · 示例数据</span>
+        <button aria-label="关闭"></button>
+      </form>
+      <h2 id="machine-name"></h2>
+      <p></p>
+    </dialog>
+  </body>
+</html>
